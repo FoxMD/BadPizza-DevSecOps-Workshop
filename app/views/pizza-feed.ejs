@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Pizza Feed (BAD: overfetch)</h1>
+    <% orders.forEach(o => { %>
+      <hr/>
+      <div><b>User:</b> <%= o.username %></div>
+      <div><b>Ingredients:</b> <%= (o.ingredients || []).join(", ") %></div>
+      <div><b>PriceQuote:</b> <%= o.priceQuote %></div>
+      <div><b>PaymentToken (should never leak):</b> <%= o.paymentToken %></div>
+      <div><b>Tracker:</b> <a href="/pizza/tracker/<%= o._id %>">/pizza/tracker/<%= o._id %></a></div>
+    <% }) %>
+  </body>
+</html>
